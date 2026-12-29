@@ -58,8 +58,10 @@
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=Chanho6699&show_icons=true&hide_border=true&bg_color=000000&title_color=FFE600&icon_color=1a1aff&text_color=ffffff" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Chanho6699&layout=compact&hide_border=true&bg_color=000000&title_color=FFE600&text_color=ffffff" />
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=Chanho6699&background=000000&border=000000&ring=FFE600&fire=FFE600&currStreakLabel=FFE600&sideLabels=FFFFFF&sideNums=FFFFFF&currStreakNum=FFFFFF&dates=8b949e&stroke=1a1aff" width="100%" alt="streak" />
+<br/>
+<img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Chanho6699&theme=github_dark" alt="stats" />
+<img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Chanho6699&theme=github_dark" alt="languages" />
 
 </div>
 
