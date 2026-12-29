@@ -15,12 +15,27 @@
 
 ## 🕹️ PLAYER 1 SELECT
 
-| | |
-|---|---|
-| 🎓 **CLASS** | Computer Engineering |
-| 🏆 **HIGH SCORE** | `GPA 4.36 / 4.5` |
-| 🧭 **MAIN QUEST** | 보고, 판단하고, 움직이는 AI 만들기 |
-| ☕ **POWER PELLET** | 커피 한 잔이면 유령(버그)을 잡아먹을 수 있음 |
+<table>
+  <tr>
+    <td align="center" width="200">
+      <img src="https://avatars.githubusercontent.com/u/171834260?v=4" width="150" alt="Chanho" /><br/>
+      <sub><b>1UP · Chanho</b></sub>
+    </td>
+    <td>
+      <table>
+        <tr><td>🎓 <b>CLASS</b></td><td>Computer Engineering</td></tr>
+        <tr><td>🏆 <b>HIGH SCORE</b></td><td><code>GPA 4.36 / 4.5</code></td></tr>
+        <tr><td>🧭 <b>MAIN QUEST</b></td><td>보고, 판단하고, 움직이는 AI 만들기</td></tr>
+        <tr><td>☕ <b>POWER PELLET</b></td><td>커피 한 잔이면 유령(버그)을 잡아먹을 수 있음</td></tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="https://readme-typing-svg.demolab.com?font=Do+Hyeon&size=22&duration=2500&pause=1500&color=FFE600&background=000000&center=true&vCenter=true&width=330&height=44&lines=%E1%97%A7%20%E2%80%A2%20%E2%80%A2%20%E2%80%A2%20%ED%95%B4%EC%95%BC%EC%A7%80%20%EB%AD%90%20%EC%96%B4%EB%9C%A9%ED%95%A8%20%E2%80%A2%20%E2%80%A2%20%E2%80%A2%20%F0%9F%91%BB" alt="ᗧ • • • 해야지 뭐 어뜩함 • • • 👻" />
+    </td>
+  </tr>
+</table>
 
 ## 🍒 FRUITS I'M CHASING
 
