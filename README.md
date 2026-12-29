@@ -52,11 +52,7 @@
 
 ## 🟡 LEVEL MAP
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Chanho6699/Chanho6699/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Chanho6699/Chanho6699/output/pacman-contribution-graph.svg">
-  <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/Chanho6699/Chanho6699/output/pacman-contribution-graph.svg">
-</picture>
+<img alt="pacman contribution graph" src="https://raw.githubusercontent.com/Chanho6699/Chanho6699/output/pacman-contribution-graph-dark.svg" width="100%">
 
 ## 📊 SCOREBOARD
 
