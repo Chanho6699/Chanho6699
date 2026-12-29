@@ -31,18 +31,6 @@
 ᗧ ·· 💬 LLM + Deep Learning ...... 말을 알아듣는 AI를 실제 서비스에
 ```
 
-## 👻 GHOSTS I'VE EATEN (Projects)
-
-| | Project | 한 줄 |
-|---|---|---|
-| 🤖 | [physical-ai-dume](https://github.com/Chanho6699/physical-ai-dume) | Physical AI 프로젝트 |
-| 🚗 | [physicalAI-mobility-simulation](https://github.com/Chanho6699/physicalAI-mobility-simulation) | Physical AI 모빌리티 시뮬레이션 |
-| 📦 | [onnx-model-evaluator](https://github.com/Chanho6699/onnx-model-evaluator) | ONNX 모델 평가 도구 |
-| ☕ | [auto-cafe-cup-cleaner](https://github.com/Chanho6699/auto-cafe-cup-cleaner) | Raspberry Pi · MQTT · Flask 카페 일회용 컵 자동 정리 시스템 |
-| 🔒 | [anti-theft-system](https://github.com/Chanho6699/anti-theft-system) | 도난 방지 시스템 |
-| ⚾ | [number-baseball-duel-game](https://github.com/Chanho6699/number-baseball-duel-game) | 가상 Persona AI들과 겨루는 숫자야구 (SW중심대학 바이브 코딩 경진대회) |
-| 🏠 | [data-mining-predicting-Seongbuk-gu](https://github.com/Chanho6699/data-mining-predicting-Seongbuk-gu) | 성북구 아파트 실거래가 분석 · 머신러닝 가격 예측 |
-
 ## 🎮 POWER-UPS
 
 <div align="center">
@@ -62,7 +50,7 @@
 
 </div>
 
-## 🟡 LEVEL MAP (내 잔디를 팩맨이 먹는 중)
+## 🟡 LEVEL MAP
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Chanho6699/Chanho6699/output/pacman-contribution-graph-dark.svg">
