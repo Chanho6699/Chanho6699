@@ -144,10 +144,72 @@ function player1() {
   return frame(W, H, b, DH)
 }
 
+// ── 5. BOSS STAGES 카드 (프로젝트마다 한 장, README에서 링크로 감쌈) ──
+const BOSSES = [
+  {
+    no: 1, color: '#FF0000', name: 'DUM-E', kr: '프로젝트 더미',
+    lines: ['SO-101 로봇팔이 자연어 지시를 이해하고, 물체를 찾아 기억하고,', '직접 집어 옮기는 Physical AI 데스크 어시스턴트'],
+    next: ['NEXT LEVEL  Agentic Robotics + NVIDIA GR00T 2 연결로', '스스로 계획·재시도하는 DUM-E 2.0으로 업그레이드 예정'],
+    tags: ['VLA', 'Open-Vocab Perception', 'RGB-D World Model', 'Isaac Sim/Lab'],
+  },
+  {
+    no: 2, color: '#FFB8FF', name: 'What-Next', kr: '왓넥스트',
+    lines: ['숙련자의 작업 시범을 AI가 단계별 가이드로 바꾸고,', '신입이 휴대폰 카메라로 비추며 따라 배우는 앱 · 무료 모델로 GPU 한 장에서 동작'],
+    tags: ['Multimodal', 'Qwen3-VL', 'Whisper', 'Grounding DINO', 'MediaPipe'],
+  },
+  {
+    no: 3, color: '#00FFFF', name: 'Culture+ What-if', kr: '왓이프유플러스',
+    lines: ['LG U+ 문화시설 방문 데이터로 공연·전시 기획안을 미리 돌려 보는 시뮬레이터', '방문객 구성에 맞춘 LLM 정렬 가상 관람객 인터뷰'],
+    tags: ['LLM', 'Persona', 'TabPFN', 'Spring Boot'],
+  },
+  {
+    no: 4, color: '#FFB852', name: '도난감지 시스템', kr: 'Anti-Theft',
+    lines: ['카메라 한 대와 Jetson 보드만으로 물건을 주인이 가져갔는지 남이 가져갔는지 판단', '인터넷 없이 보드 안에서 처리 · 얼굴 대신 옷차림으로 구분'],
+    tags: ['Edge AI', 'Jetson Orin Nano', 'VLM', 'Offline'],
+  },
+]
+function bossCard(p) {
+  const KR = `font-family="'Do Hyeon', sans-serif"`
+  const W = 760, H = p.next ? 222 : 168
+  let b = ''
+  // 왼쪽: 스테이지 번호와 보스 유령
+  b += `<text x="70" y="40" text-anchor="middle" ${FONT} font-size="11" fill="#8b949e">STAGE</text>`
+  b += `<text x="70" y="70" text-anchor="middle" ${FONT} font-size="26" fill="${Y}">${p.no}</text>`
+  b += `<g transform="translate(70,${H / 2 + 22})"><g>${ghost(p.color, 1.6)}<animateTransform attributeName="transform" type="translate" dur="1.2s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></g></g>`
+  b += `<path d="M128,22 V${H - 22}" stroke="${BLUE}" stroke-width="2" stroke-dasharray="3 6"/>`
+  // 제목
+  const X = 150
+  b += `<text x="${X}" y="48" ${KR} font-size="30" fill="${Y}">${esc(p.name)}<tspan dx="12" font-size="18" fill="#8b949e">${esc(p.kr)}</tspan></text>`
+  // 설명
+  p.lines.forEach((t, i) => {
+    b += `<text x="${X}" y="${82 + i * 26}" ${KR} font-size="19" fill="#fff">${esc(t)}</text>`
+  })
+  let y = 82 + p.lines.length * 26
+  if (p.next) {
+    b += `<g transform="translate(${X + 8},${y - 6})">${cherry(0.75)}</g>`
+    p.next.forEach((t, i) => {
+      b += `<text x="${X + 24}" y="${y + i * 24}" ${KR} font-size="18" fill="#FF8AD8">${esc(t)}</text>`
+    })
+    y += 24 * p.next.length + 4
+  }
+  // 기술 태그
+  let tx = X
+  p.tags.forEach((t) => {
+    const w = t.length * 9 + 18
+    b += `<rect x="${tx}" y="${y - 4}" width="${w}" height="22" rx="11" fill="none" stroke="${BLUE}" stroke-width="2"/>`
+    b += `<text x="${tx + w / 2}" y="${y + 11}" text-anchor="middle" ${FONT} font-size="9" fill="${DOT}">${esc(t)}</text>`
+    tx += w + 8
+  })
+  // 눌러 보라는 표시
+  b += `<text x="${W - 28}" y="36" text-anchor="end" ${FONT} font-size="9" fill="${Y}">PRESS START &gt;<animate attributeName="opacity" dur="1s" repeatCount="indefinite" values="1;1;0;1"/></text>`
+  return frame(W, H, b, DH)
+}
+
 const files = {
   'player1.svg': player1(),
   'fruits.svg': fruits(),
   'game-over.svg': ending(),
+  ...Object.fromEntries(BOSSES.map((p) => [`boss-${p.no}.svg`, bossCard(p)])),
 }
 for (const [n, s] of Object.entries(files)) fs.writeFileSync(path.join(OUT, n), s)
 console.log(Object.keys(files).join(', '))
