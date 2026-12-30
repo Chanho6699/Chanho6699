@@ -39,15 +39,9 @@
 
 ## 🍒 FRUITS I'M CHASING
 
-> ᗧ • • • 먹을수록 점수가 오르는 관심 분야. 다 먹으면 다음 스테이지로 👻💨
-
-| FRUIT | 관심 분야 | 한 입 요약 | SCORE |
-|:---:|---|---|---:|
-| 🍒 | **Physical AI** | AI한테 손발 달아 주기. 이제 "그건 제 담당이 아닌데요"는 안 통함 | `100` |
-| 🍓 | **Embedded / On-Device AI** | 클라우드 없이 손바닥만 한 보드에서 혼자 생각하기. 와이파이 끊겨도 멀쩡함 | `300` |
-| 🍊 | **Vision AI** | 카메라한테 눈치 가르치는 중. 고양이랑 쿠션 구분은 거의 마스터 | `500` |
-| 🍎 | **LLM + Deep Learning** | 말 잘하는 AI한테 진짜 일 시키기. 말만 번지르르하면 유령 밥 | `700` |
-| 🍈 | **BONUS ROUND** | 로봇이 커피 타 주는 날까지. POWER PELLET 자급자족이 최종 목표 ☕ | `1000` |
+<div align="center">
+  <img src="./fruits.svg" width="100%" alt="Physical AI · Embedded / On-Device AI · Vision AI · LLM + Deep Learning" />
+</div>
 
 ## 👾 BOSS STAGES (Featured Projects)
 
