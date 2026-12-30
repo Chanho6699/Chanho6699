@@ -38,7 +38,8 @@
 ## 🏆 HALL OF FAME (Awards)
 
 <div align="center">
-  <img src="./assets/awards.svg" width="100%" alt="한성대 기업연계 SW 프리캡스톤 대상 · 한성대 SW중심대학 바이브 코딩 경진대회 최우수상" />
+  <a href="https://github.com/HSU-The-Smart-Fools/cultureplus-whatif"><img src="./assets/award-1.svg" width="100%" alt="2026 한성대 기업연계 SW 프리캡스톤 대상 · Culture+ What-if" /></a>
+  <a href="https://github.com/Chanho6699/number-baseball-duel-game"><img src="./assets/award-2.svg" width="100%" alt="2025 한성대 SW중심대학 바이브 코딩 경진대회 최우수상 · 숫자야구 대전 게임" /></a>
 </div>
 
 ## 🎮 POWER-UPS

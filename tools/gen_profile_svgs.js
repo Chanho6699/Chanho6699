@@ -305,26 +305,23 @@ PIXEL_ICONS.trophy = { px: 3, pal: { y: '#FFD23F', h: '#FFF3A8', o: '#C98A00', b
   '.bbbbbbbb.',
 ] }
 const AWARDS = [
-  { prize: '대상', title: '한성대 기업연계 SW 프리캡스톤' },
-  { prize: '최우수상', title: '한성대 SW중심대학 바이브 코딩 경진대회' },
+  { no: 1, year: '2026', prize: '대상', title: '한성대 기업연계 SW 프리캡스톤', project: 'Culture+ What-if (왓이프유플러스)' },
+  { no: 2, year: '2025', prize: '최우수상', title: '한성대 SW중심대학 바이브 코딩 경진대회', project: '숫자야구 대전 게임 (number-baseball-duel-game)' },
 ]
-function awards() {
+// 수상 한 건 = 카드 한 장 (README에서 각각 프로젝트 링크로 감쌈)
+function awardCard(a) {
   const KR = `font-family="'Do Hyeon', sans-serif"`
-  const W = 760, RH = 56, top = 66, H = top + AWARDS.length * RH + 16
-  let b = `<text x="${W / 2}" y="40" text-anchor="middle" ${FONT} font-size="16" fill="#FF3B3B">HIGH SCORES</text>`
-  b += `<path d="M40,52 H${W - 40}" stroke="${BLUE}" stroke-width="2" stroke-dasharray="4 6"/>`
-  AWARDS.forEach((a, i) => {
-    const y = top + i * RH + RH / 2
-    b += `<g transform="translate(64,${y})">${pixelIcon('trophy')}</g>`
-    b += `<text x="104" y="${y + 8}" ${KR} font-size="24" fill="#fff">${esc(a.title)}</text>`
-    b += `<text x="${W - 40}" y="${y + 8}" text-anchor="end" ${KR} font-size="26" fill="${Y}">${esc(a.prize)}</text>`
-    if (i < AWARDS.length - 1) b += `<path d="M100,${y + RH / 2} H${W - 40}" stroke="${BLUE}" stroke-width="1" stroke-dasharray="2 6"/>`
-  })
+  const W = 760, H = 92, cy = H / 2
+  let b = `<g transform="translate(58,${cy})">${pixelIcon('trophy')}</g>`
+  b += `<text x="100" y="${cy - 2}" ${FONT} font-size="14" fill="#FF3B3B">${a.year}</text>`
+  b += `<text x="174" y="${cy}" ${KR} font-size="24" fill="#fff">${esc(a.title)}</text>`
+  b += `<text x="174" y="${cy + 26}" ${KR} font-size="16" fill="#8b949e">▶ ${esc(a.project)}</text>`
+  b += `<text x="${W - 36}" y="${cy + 9}" text-anchor="end" ${KR} font-size="28" fill="${Y}">${esc(a.prize)}</text>`
   return frame(W, H, b, DH)
 }
 
 const files = {
-  'awards.svg': awards(),
+  ...Object.fromEntries(AWARDS.map((a) => [`award-${a.no}.svg`, awardCard(a)])),
   'player1.svg': player1(),
   'fruits.svg': fruits(),
   'game-over-v2.svg': ending(),
