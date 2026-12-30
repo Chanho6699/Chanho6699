@@ -55,6 +55,14 @@
 | 🎭<br/>**3** | **[Culture+ What-if (왓이프유플러스)](https://github.com/HSU-The-Smart-Fools/cultureplus-whatif)** | LG U+ 문화시설 방문 데이터로 공연·전시 기획안을 미리 돌려 보는 시뮬레이터. 방문객 구성에 맞춘 **LLM 정렬 가상 관람객 인터뷰** | `LLM` `Persona` `TabPFN` `Spring Boot` |
 | 🔒<br/>**4** | **[도난감지 시스템](https://github.com/Chanho6699/anti-theft-system)** | 카메라 한 대와 Jetson 보드만으로, 물건을 **주인이 가져갔는지 남이 가져갔는지** 판단. 인터넷 없이 보드 안에서 처리, 얼굴 대신 옷차림으로 구분 | `Edge AI` `Jetson Orin Nano` `VLM` `Offline` |
 
+> **🔜 STAGE 1 · NEXT LEVEL — DUM-E 2.0 업그레이드 계획**
+> ```text
+> ᗧ • • • LV.1  Agentic Robotics   LLM 에이전트가 작업을 쪼개 계획 → 스킬 호출 → 성공·실패 확인 → 실패하면 다시 계획
+> ᗧ • • • LV.2  NVIDIA GR00T 2     월드 액션 모델을 연결해 처음 보는 작업도 시도 (지금의 VLA와 나란히 비교)
+> ᗧ • • • LV.3  Sim → Real         dume-isaac에서 먼저 학습·검증하고 실제 SO-101 로봇팔에 옮기기
+> ᗧ • • • 🍒   GOAL               말로 시키면 알아서 계획하고, 실패해도 다시 해내는 데스크 어시스턴트
+> ```
+
 ## 🎮 POWER-UPS
 
 <div align="center">
