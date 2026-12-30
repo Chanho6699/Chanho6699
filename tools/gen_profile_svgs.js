@@ -146,27 +146,38 @@ function player1() {
 
 // ── 도트 아이템: 글자 한 칸 = 픽셀 한 칸 ──
 const PIXEL_ICONS = {
-  // DUM-E: 로봇팔 (빨간 집게 · 회색 팔 · 노란 관절 · 받침)
-  arm: { px: 5, pal: { r: '#FF3B3B', g: '#B8C4CC', y: '#FFE600', k: '#555E66', b: '#2121DE' }, rows: [
-    '................',
-    '.rr..rr.........',
-    '.rr..rr.........',
-    '..rrrr..........',
-    '...yy...........',
-    '...ggg..........',
-    '....ggg.........',
-    '.....ggg........',
-    '......gggyy.....',
-    '.......yyyyy....',
-    '........yyyy....',
-    '.........gg.....',
-    '.........gg.....',
-    '........yyyy....',
-    '......kkkkkkkk..',
-    '.....bbbbbbbbbb.',
+  // DUM-E: 산업용 로봇팔 (주황 팔 · 어두운 관절 · 은색 집게 · 받침)
+  arm: { px: 4.4, pal: { o: '#FF8A00', h: '#FFC266', d: '#3A3F45', s: '#C9D1D9', g: '#8B949E', k: '#555E66' }, rows: [
+    '..........dddd.....',
+    '..........dssdhhh..',
+    '..........dssdooo..',
+    '.........hddddooo..',
+    '........hooo...ddd.',
+    '........hooo..sssss',
+    '.......hooo...s...s',
+    '......hooo....s...s',
+    '......hooo....ss.ss',
+    '....ddddo..........',
+    '....dssd...........',
+    '....dssd...........',
+    '....dddd...........',
+    '...ggggggg.........',
+    '.kkkkkkkkkkk.......',
   ] },
   // What-Next: 팀 로고(W)를 도트로
-  wn: { px: 4, pal: { D: '#5E6E2C', L: '#C5F25E' }, rows: ["....................", "..DD....DD.L.....L..", "..DD....DDLLL...LL..", "..DD....DDLLL...LL..", "...DD..DDDLLL...LL..", "...DD..DDLLLL..LL...", "...DD..DDLL.LL.LL...", "....DDDDDLL.LL.LL...", "....DDDDLL..LLLLL...", "....DDDDLL...LLL....", ".....DDDLL...LLL....", ".....DDLLL...LLL....", ".....DD.L.....L.....", "...................."] },
+  wn: { px: 3.5, pal: { D: '#7A8F35', L: '#C5F25E' }, rows: [
+    'DD......DD.LL......LL',
+    'DD......DD.LL......LL',
+    '.DD....DD.LLLL....LL.',
+    '.DD....DD.LLLL....LL.',
+    '..DD..DD.LL..LL..LL..',
+    '..DD..DD.LL..LL..LL..',
+    '...DDDD.LL....LLLL...',
+    '...DDDD.LL....LLLL...',
+    '...DDDD.LL....LLLL...',
+    '....DD.LL......LL....',
+    '....DD.LL......LL....',
+  ] },
   // Culture+ What-if: U+ 글자
   uplus: { px: 5, pal: { m: '#E6007E' }, rows: [
     '................',
@@ -284,7 +295,7 @@ const files = {
   'player1.svg': player1(),
   'fruits.svg': fruits(),
   'game-over-v2.svg': ending(),
-  ...Object.fromEntries(BOSSES.map((p) => [`project-${p.no}.svg`, bossCard(p)])),
+  ...Object.fromEntries(BOSSES.map((p) => [`project-${p.no}b.svg`, bossCard(p)])),
 }
 for (const [n, s] of Object.entries(files)) fs.writeFileSync(path.join(OUT, n), s)
 console.log(Object.keys(files).join(', '))
