@@ -92,27 +92,61 @@ function banner(title, icon, sub = '') {
 
 // ── 3. 엔딩: 팩맨이 겁먹은 유령들을 쫓아간다 ──
 function ending() {
-  const W = 760, H = 140, dur = 6
+  const W = 760, H = 124, dur = 6
   let b = `<text x="${W / 2}" y="44" text-anchor="middle" ${FONT} font-size="22" fill="#FF3B3B">GAME OVER?<animate attributeName="opacity" dur="1.2s" repeatCount="indefinite" values="1;1;0.2;1"/></text>`
   b += `<text x="${W / 2}" y="78" text-anchor="middle" ${FONT} font-size="16" fill="${Y}">&gt; CONTINUE</text>`
-  b += `<text x="${W / 2}" y="104" text-anchor="middle" font-family="'Do Hyeon', sans-serif" font-size="18" fill="#ffffff">...아직 안 끝났다</text>`
-  const laneY = 122
+  const laneY = 104
   const ghosts = ['#FF0000', '#FFB8FF', '#00FFFF', '#FFB852']
   ghosts.forEach((c, i) => {
     b += `<g><animateTransform attributeName="transform" type="translate" dur="${dur}s" repeatCount="indefinite" values="${-40 + i * 34 + 120},${laneY};${W + 40 + i * 34 + 120},${laneY}"/>${ghost(c, 0.55, true)}</g>`
   })
   b += `<g><animateTransform attributeName="transform" type="translate" dur="${dur}s" repeatCount="indefinite" values="-40,${laneY};${W + 40},${laneY}"/>${pacman(10)}</g>`
+  return frame(W, H, b)
+}
+
+// ── 4. PLAYER 1 SELECT 카드 ──
+function player1() {
+  const W = 760, H = 300
+  const av = fs.readFileSync(path.join(__dirname, 'avatar.png')).toString('base64')
+  const KR = `font-family="'Do Hyeon', sans-serif"`
+  let b = ''
+  // 왼쪽: 플레이어 사진
+  b += `<text x="110" y="42" text-anchor="middle" ${FONT} font-size="16" fill="#FF3B3B">1UP<animate attributeName="opacity" dur="1s" repeatCount="indefinite" values="1;1;0;1"/></text>`
+  b += `<rect x="40" y="56" width="140" height="140" rx="6" fill="#111" stroke="${Y}" stroke-width="3"/>`
+  b += `<clipPath id="av"><rect x="46" y="62" width="128" height="128" rx="4"/></clipPath>`
+  b += `<image href="data:image/png;base64,${av}" x="46" y="62" width="128" height="128" clip-path="url(#av)"/>`
+  b += `<text x="110" y="222" text-anchor="middle" ${FONT} font-size="14" fill="#fff">CHANHO</text>`
+  // 오른쪽: 능력치
+  const rows = [
+    ['CLASS', 'Computer Engineering', FONT, 13],
+    ['HIGH SCORE', 'GPA 4.36 / 4.5', FONT, 13],
+    ['MAIN QUEST', '보고, 판단하고, 움직이는 AI 만들기', KR, 19],
+    ['POWER PELLET', '커피 한 잔이면 유령(버그)을 잡아먹을 수 있음', KR, 19],
+  ]
+  rows.forEach(([k, v, f, fs_], i) => {
+    const y = 66 + i * 40
+    b += `<circle cx="226" cy="${y - 5}" r="5" fill="${DOT}"><animate attributeName="opacity" dur="0.8s" begin="${i * 0.2}s" repeatCount="indefinite" values="1;0.2;1"/></circle>`
+    b += `<text x="242" y="${y}" ${FONT} font-size="12" fill="${Y}">${k}</text>`
+    b += `<text x="420" y="${y + (f === KR ? 2 : 0)}" ${f} font-size="${fs_}" fill="#fff">${esc(v)}</text>`
+    b += `<path d="M242,${y + 14} H${W - 30}" stroke="${BLUE}" stroke-width="1" stroke-dasharray="2 6"/>`
+  })
+  // 아래: 대사 — 팩맨이 점을 먹고 나면 글자가 나타남
+  const ly = 262, x0 = 60, x1 = 250, dur = 6
+  for (let x = x0 + 30; x < x1; x += 20) {
+    const t = ((x - x0) / (x1 - x0)) * 0.35
+    b += `<circle cx="${x}" cy="${ly}" r="3" fill="${DOT}"><animate attributeName="opacity" dur="${dur}s" repeatCount="indefinite" keyTimes="0;${t.toFixed(3)};${(t + 0.005).toFixed(3)};1" values="1;1;0;0"/></circle>`
+  }
+  b += `<g><animateTransform attributeName="transform" type="translate" dur="${dur}s" repeatCount="indefinite" keyTimes="0;0.35;1" values="${x0},${ly};${x1},${ly};${x1},${ly}"/>${pacman(14)}</g>`
+  b += `<clipPath id="say"><rect x="275" y="${ly - 26}" height="44" width="0"><animate attributeName="width" dur="${dur}s" repeatCount="indefinite" keyTimes="0;0.35;0.6;1" values="0;0;300;300"/></rect></clipPath>`
+  b += `<text x="280" y="${ly + 10}" ${KR} font-size="30" fill="${Y}" clip-path="url(#say)">해야지 뭐 어뜩함</text>`
+  b += `<g transform="translate(${W - 60},${ly - 2})">${ghost(BLUE, 1, true)}</g>`
+  b += `<path d="M24,234 H${W - 24}" stroke="${BLUE}" stroke-width="2"/>`
   return frame(W, H, b, DH)
 }
 
 const files = {
+  'player1.svg': player1(),
   'fruits.svg': fruits(),
-  'title-player1.svg': banner('PLAYER 1 SELECT', 'pellet', '1UP'),
-  'title-fruits.svg': banner("FRUITS I'M CHASING", 'cherry'),
-  'title-boss.svg': banner('BOSS STAGES', 'ghostRed', 'FEATURED PROJECTS'),
-  'title-powerups.svg': banner('POWER-UPS', 'ghostPink', 'TECH STACK'),
-  'title-levelmap.svg': banner('LEVEL MAP', 'ghostCyan', 'CONTRIBUTIONS'),
-  'title-scoreboard.svg': banner('SCOREBOARD', 'ghostOrange', 'STATS'),
   'game-over.svg': ending(),
 }
 for (const [n, s] of Object.entries(files)) fs.writeFileSync(path.join(OUT, n), s)
