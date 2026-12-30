@@ -24,14 +24,14 @@
 
 <div align="center">
 
-<a href="https://github.com/Chanho6699/physical-ai-dume"><img src="./assets/stage-1.svg" width="100%" alt="STAGE 1 · DUM-E (프로젝트 더미)" /></a>
+<a href="https://github.com/Chanho6699/physical-ai-dume"><img src="./assets/card-1.svg" width="100%" alt="STAGE 1 · DUM-E (프로젝트 더미)" /></a>
 <sub>🔗 시뮬레이션 저장소 · <a href="https://github.com/Chanho6699/dume-isaac">dume-isaac</a></sub>
 
-<a href="https://github.com/HSU-TtokBuGis/What-Next"><img src="./assets/stage-2.svg" width="100%" alt="STAGE 2 · What-Next (왓넥스트)" /></a>
+<a href="https://github.com/HSU-TtokBuGis/What-Next"><img src="./assets/card-2.svg" width="100%" alt="STAGE 2 · What-Next (왓넥스트)" /></a>
 
-<a href="https://github.com/HSU-The-Smart-Fools/cultureplus-whatif"><img src="./assets/stage-3.svg" width="100%" alt="STAGE 3 · Culture+ What-if (왓이프유플러스)" /></a>
+<a href="https://github.com/HSU-The-Smart-Fools/cultureplus-whatif"><img src="./assets/card-3.svg" width="100%" alt="STAGE 3 · Culture+ What-if (왓이프유플러스)" /></a>
 
-<a href="https://github.com/Chanho6699/anti-theft-system"><img src="./assets/stage-4.svg" width="100%" alt="STAGE 4 · 도난감지 시스템" /></a>
+<a href="https://github.com/Chanho6699/anti-theft-system"><img src="./assets/card-4.svg" width="100%" alt="STAGE 4 · 도난감지 시스템" /></a>
 
 </div>
 

@@ -241,9 +241,18 @@ function bossCard(p) {
   const W = 760, H = p.next ? 222 : 168
   let b = ''
   // 왼쪽: 스테이지 번호와 보스 유령
-  b += `<text x="70" y="40" text-anchor="middle" ${FONT} font-size="11" fill="#8b949e">STAGE</text>`
-  b += `<text x="70" y="70" text-anchor="middle" ${FONT} font-size="26" fill="${Y}">${p.no}</text>`
-  b += `<g transform="translate(70,${H / 2 + 22})"><g>${pixelIcon(p.icon)}<animateTransform attributeName="transform" type="translate" dur="1.2s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></g></g>`
+  b += `<text x="70" y="36" text-anchor="middle" ${FONT} font-size="10" fill="#8b949e">STAGE</text>`
+  b += `<text x="70" y="62" text-anchor="middle" ${FONT} font-size="20" fill="${Y}">${p.no}</text>`
+  // 아이템 칸: 움직이지 않는 아이콘 + 은은하게 빛나는 테두리 + 반짝이는 픽셀
+  {
+    const size = 76, cy = Math.max(76 + size / 2, (H + 76) / 2)
+    const sparkle = (x, y, begin) => `<g transform="translate(${x},${y})" shape-rendering="crispEdges" opacity="0"><rect x="-1.5" y="-6" width="3" height="12" fill="#fff"/><rect x="-6" y="-1.5" width="12" height="3" fill="#fff"/><animate attributeName="opacity" dur="3s" begin="${begin}s" repeatCount="indefinite" keyTimes="0;0.1;0.2;1" values="0;1;0;0"/></g>`
+    b += `<rect x="${70 - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}" rx="10" fill="#0b0b2e"/>`
+    b += `<rect x="${70 - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}" rx="10" fill="none" stroke="${p.color}" stroke-width="2"><animate attributeName="stroke-opacity" dur="3s" repeatCount="indefinite" values="0.35;0.9;0.35"/></rect>`
+    b += `<g transform="translate(70,${cy}) scale(0.78)">${pixelIcon(p.icon)}</g>`
+    b += sparkle(70 + size / 2 - 10, cy - size / 2 + 10, p.no * 0.7)
+    b += sparkle(70 - size / 2 + 12, cy + size / 2 - 12, p.no * 0.7 + 1.5)
+  }
   b += `<path d="M128,22 V${H - 22}" stroke="${BLUE}" stroke-width="2" stroke-dasharray="3 6"/>`
   // 제목
   const X = 150
@@ -277,7 +286,7 @@ const files = {
   'player1.svg': player1(),
   'fruits.svg': fruits(),
   'game-over-v2.svg': ending(),
-  ...Object.fromEntries(BOSSES.map((p) => [`stage-${p.no}.svg`, bossCard(p)])),
+  ...Object.fromEntries(BOSSES.map((p) => [`card-${p.no}.svg`, bossCard(p)])),
 }
 for (const [n, s] of Object.entries(files)) fs.writeFileSync(path.join(OUT, n), s)
 console.log(Object.keys(files).join(', '))
