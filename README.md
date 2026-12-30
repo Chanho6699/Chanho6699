@@ -8,12 +8,7 @@
 
 </div>
 
-```text
- ᗧ • • • • • • • • ● • • • • • • • • • • • 👻 👻 👻 👻
-   Physical AI   Embedded   Vision   LLM      (bugs)
-```
-
-## 🕹️ PLAYER 1 SELECT
+<img src="./assets/title-player1.svg" width="100%" alt="PLAYER 1 SELECT" />
 
 <table>
   <tr>
@@ -37,13 +32,13 @@
   </tr>
 </table>
 
-## 🍒 FRUITS I'M CHASING
+<img src="./assets/title-fruits.svg" width="100%" alt="FRUITS I'M CHASING" />
 
 <div align="center">
-  <img src="./fruits.svg" width="100%" alt="Physical AI · Embedded / On-Device AI · Vision AI · LLM + Deep Learning" />
+  <img src="./assets/fruits.svg" width="100%" alt="Physical AI · Embedded / On-Device AI · Vision AI · LLM + Deep Learning" />
 </div>
 
-## 👾 BOSS STAGES (Featured Projects)
+<img src="./assets/title-boss.svg" width="100%" alt="BOSS STAGES - Featured Projects" />
 
 | STAGE | Project | MISSION | Power-ups |
 |:---:|---|---|---|
@@ -52,7 +47,7 @@
 | 🎭<br/>**3** | **[Culture+ What-if (왓이프유플러스)](https://github.com/HSU-The-Smart-Fools/cultureplus-whatif)** | LG U+ 문화시설 방문 데이터로 공연·전시 기획안을 미리 돌려 보는 시뮬레이터. 방문객 구성에 맞춘 **LLM 정렬 가상 관람객 인터뷰** | `LLM` `Persona` `TabPFN` `Spring Boot` |
 | 🔒<br/>**4** | **[도난감지 시스템](https://github.com/Chanho6699/anti-theft-system)** | 카메라 한 대와 Jetson 보드만으로, 물건을 **주인이 가져갔는지 남이 가져갔는지** 판단. 인터넷 없이 보드 안에서 처리, 얼굴 대신 옷차림으로 구분 | `Edge AI` `Jetson Orin Nano` `VLM` `Offline` |
 
-## 🎮 POWER-UPS
+<img src="./assets/title-powerups.svg" width="100%" alt="POWER-UPS - Tech Stack" />
 
 <div align="center">
 
@@ -71,11 +66,11 @@
 
 </div>
 
-## 🟡 LEVEL MAP
+<img src="./assets/title-levelmap.svg" width="100%" alt="LEVEL MAP - Contributions" />
 
 <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/Chanho6699/Chanho6699/output/pacman-contribution-graph-dark.svg" width="100%">
 
-## 📊 SCOREBOARD
+<img src="./assets/title-scoreboard.svg" width="100%" alt="SCOREBOARD - Stats" />
 
 <div align="center">
 
@@ -86,10 +81,9 @@
 
 </div>
 
-```text
-GAME OVER?  ▶ CONTINUE   ✔
-                 ᗧ • • • 👻  ...아직 안 끝났다
-```
+<div align="center">
+  <img src="./assets/game-over.svg" width="100%" alt="GAME OVER? > CONTINUE ...아직 안 끝났다" />
+</div>
 
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1aff,100:000000&height=100&section=footer" width="100%"/>
