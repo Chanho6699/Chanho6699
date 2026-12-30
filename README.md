@@ -20,7 +20,7 @@
   <img src="./assets/fruits.svg" width="100%" alt="Physical AI · Embedded / On-Device AI · Vision AI · LLM + Deep Learning" />
 </div>
 
-## 👾 BOSS STAGES (Featured Projects)
+## 👾 STAGES (Featured Projects)
 
 <div align="center">
 
