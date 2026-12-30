@@ -35,6 +35,12 @@
 
 </div>
 
+## 🏆 HALL OF FAME (Awards)
+
+<div align="center">
+  <img src="./assets/awards.svg" width="100%" alt="한성대 기업연계 SW 프리캡스톤 대상 · 한성대 SW중심대학 바이브 코딩 경진대회 최우수상" />
+</div>
+
 ## 🎮 POWER-UPS
 
 <div align="center">

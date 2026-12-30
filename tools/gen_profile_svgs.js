@@ -291,7 +291,40 @@ function bossCard(p) {
   return frame(W, H, b, DH)
 }
 
+// ── 6. HALL OF FAME: 수상 목록 (오락실 최고 점수판 모양) ──
+PIXEL_ICONS.trophy = { px: 3, pal: { y: '#FFD23F', h: '#FFF3A8', o: '#C98A00', b: '#8B5A2B' }, rows: [
+  'yyyyyyyyyy',
+  'yhyyyyyyoy',
+  'yhyyyyyyoy',
+  '.yhyyyyoy.',
+  '..yyyyyy..',
+  '...yyyy...',
+  '....yy....',
+  '....yy....',
+  '..oooooo..',
+  '.bbbbbbbb.',
+] }
+const AWARDS = [
+  { prize: '대상', title: '한성대 기업연계 SW 프리캡스톤' },
+  { prize: '최우수상', title: '한성대 SW중심대학 바이브 코딩 경진대회' },
+]
+function awards() {
+  const KR = `font-family="'Do Hyeon', sans-serif"`
+  const W = 760, RH = 56, top = 66, H = top + AWARDS.length * RH + 16
+  let b = `<text x="${W / 2}" y="40" text-anchor="middle" ${FONT} font-size="16" fill="#FF3B3B">HIGH SCORES</text>`
+  b += `<path d="M40,52 H${W - 40}" stroke="${BLUE}" stroke-width="2" stroke-dasharray="4 6"/>`
+  AWARDS.forEach((a, i) => {
+    const y = top + i * RH + RH / 2
+    b += `<g transform="translate(64,${y})">${pixelIcon('trophy')}</g>`
+    b += `<text x="104" y="${y + 8}" ${KR} font-size="24" fill="#fff">${esc(a.title)}</text>`
+    b += `<text x="${W - 40}" y="${y + 8}" text-anchor="end" ${KR} font-size="26" fill="${Y}">${esc(a.prize)}</text>`
+    if (i < AWARDS.length - 1) b += `<path d="M100,${y + RH / 2} H${W - 40}" stroke="${BLUE}" stroke-width="1" stroke-dasharray="2 6"/>`
+  })
+  return frame(W, H, b, DH)
+}
+
 const files = {
+  'awards.svg': awards(),
   'player1.svg': player1(),
   'fruits.svg': fruits(),
   'game-over-v2.svg': ending(),
