@@ -46,6 +46,15 @@
 ᗧ ·· 💬 LLM + Deep Learning ...... 말을 알아듣는 AI를 실제 서비스에
 ```
 
+## 👾 BOSS STAGES (Featured Projects)
+
+| STAGE | Project | 무엇을 했나 | Power-ups |
+|:---:|---|---|---|
+| 🤖<br/>**1** | **[DUM-E (프로젝트 더미)](https://github.com/Chanho6699/physical-ai-dume)**<br/><sub>+ [dume-isaac](https://github.com/Chanho6699/dume-isaac) 시뮬레이션</sub> | SO-101 로봇팔이 자연어 지시를 이해하고, 물체를 찾아 기억하고, 직접 집어 옮기는 **Physical AI 데스크 어시스턴트** | `VLA` `Open-Vocab Perception` `RGB-D World Model` `Isaac Sim/Lab` |
+| 🎥<br/>**2** | **[What-Next (왓넥스트)](https://github.com/HSU-TtokBuGis/What-Next)** | 숙련자의 작업 시범을 AI가 **단계별 가이드**로 바꾸고, 신입이 휴대폰 카메라로 비추며 따라 배우는 앱. 무료 모델만으로 GPU 한 장에서 동작 | `Multimodal` `Qwen3-VL` `Whisper` `Grounding DINO` `MediaPipe` |
+| 🎭<br/>**3** | **[Culture+ What-if (왓이프유플러스)](https://github.com/HSU-The-Smart-Fools/cultureplus-whatif)** | LG U+ 문화시설 방문 데이터로 공연·전시 기획안을 미리 돌려 보는 시뮬레이터. 방문객 구성에 맞춰 **정렬한 LLM 가상 관람객 인터뷰** | `LLM` `Persona` `TabPFN` `Spring Boot` |
+| 🔒<br/>**4** | **[도난감지 시스템](https://github.com/Chanho6699/anti-theft-system)** | 카메라 한 대와 Jetson 보드만으로, 물건을 **주인이 가져갔는지 남이 가져갔는지** 판단. 인터넷 없이 보드 안에서 처리, 얼굴 대신 옷차림으로 구분 | `Edge AI` `Jetson Orin Nano` `VLM` `Offline` |
+
 ## 🎮 POWER-UPS
 
 <div align="center">
