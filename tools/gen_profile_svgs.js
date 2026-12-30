@@ -277,8 +277,6 @@ function bossCard(p) {
     b += `<text x="${tx + w / 2}" y="${y + 11}" text-anchor="middle" ${FONT} font-size="9" fill="${DOT}">${esc(t)}</text>`
     tx += w + 8
   })
-  // 눌러 보라는 표시
-  b += `<text x="${W - 28}" y="36" text-anchor="end" ${FONT} font-size="9" fill="${Y}">PRESS START &gt;<animate attributeName="opacity" dur="1s" repeatCount="indefinite" values="1;1;0;1"/></text>`
   return frame(W, H, b, DH)
 }
 
@@ -286,7 +284,7 @@ const files = {
   'player1.svg': player1(),
   'fruits.svg': fruits(),
   'game-over-v2.svg': ending(),
-  ...Object.fromEntries(BOSSES.map((p) => [`card-${p.no}.svg`, bossCard(p)])),
+  ...Object.fromEntries(BOSSES.map((p) => [`project-${p.no}.svg`, bossCard(p)])),
 }
 for (const [n, s] of Object.entries(files)) fs.writeFileSync(path.join(OUT, n), s)
 console.log(Object.keys(files).join(', '))
