@@ -144,26 +144,94 @@ function player1() {
   return frame(W, H, b, DH)
 }
 
+// ── 도트 아이템: 글자 한 칸 = 픽셀 한 칸 ──
+const PIXEL_ICONS = {
+  // DUM-E: 로봇팔 (빨간 집게 · 회색 팔 · 노란 관절 · 받침)
+  arm: { px: 5, pal: { r: '#FF3B3B', g: '#B8C4CC', y: '#FFE600', k: '#555E66', b: '#2121DE' }, rows: [
+    '................',
+    '.rr..rr.........',
+    '.rr..rr.........',
+    '..rrrr..........',
+    '...yy...........',
+    '...ggg..........',
+    '....ggg.........',
+    '.....ggg........',
+    '......gggyy.....',
+    '.......yyyyy....',
+    '........yyyy....',
+    '.........gg.....',
+    '.........gg.....',
+    '........yyyy....',
+    '......kkkkkkkk..',
+    '.....bbbbbbbbbb.',
+  ] },
+  // What-Next: 팀 로고(W)를 도트로
+  wn: { px: 4, pal: { D: '#5E6E2C', L: '#C5F25E' }, rows: ["....................", "..DD....DD.L.....L..", "..DD....DDLLL...LL..", "..DD....DDLLL...LL..", "...DD..DDDLLL...LL..", "...DD..DDLLLL..LL...", "...DD..DDLL.LL.LL...", "....DDDDDLL.LL.LL...", "....DDDDLL..LLLLL...", "....DDDDLL...LLL....", ".....DDDLL...LLL....", ".....DDLLL...LLL....", ".....DD.L.....L.....", "...................."] },
+  // Culture+ What-if: U+ 글자
+  uplus: { px: 5, pal: { m: '#E6007E' }, rows: [
+    '................',
+    '................',
+    '................',
+    '.mm...mm........',
+    '.mm...mm....mm..',
+    '.mm...mm....mm..',
+    '.mm...mm..mmmmmm',
+    '.mm...mm..mmmmmm',
+    '.mm...mm....mm..',
+    '.mm...mm....mm..',
+    '.mmmmmmm........',
+    '..mmmmm.........',
+    '................',
+  ] },
+  // 도난감지: Jetson 보드 (초록 기판 · 방열판 · 금색 핀 · 포트)
+  jetson: { px: 5, pal: { G: '#1F8A3C', o: '#FFC83D', k: '#111111', d: '#8B949E', s: '#C9D1D9', n: '#76B900' }, rows: [
+    '................',
+    '.GGGGGGGGGGGGGG.',
+    '.GooooooooooooG.',
+    '.GGGGGGGGGGGGGG.',
+    '.GGkkkkkkkkkkGG.',
+    '.GGkdkdkdkdkdGG.',
+    '.GGkdkdkdkdkdGG.',
+    '.GGkdkdkdkdkdGG.',
+    '.GGkdkdkdkdkdGG.',
+    '.GGkkkkkkkkkkGG.',
+    '.GGGGGGGGGGnnGG.',
+    '.GssGGssGGGGGGG.',
+    '.GssGGssGGGGGGG.',
+    '.GGGGGGGGGGGGGG.',
+    '................',
+  ] },
+}
+const pixelIcon = (name) => {
+  const { px, pal, rows } = PIXEL_ICONS[name]
+  const w = rows[0].length * px, h = rows.length * px
+  let r = ''
+  rows.forEach((row, y) => [...row].forEach((c, x) => {
+    if (pal[c]) r += `<rect x="${x * px}" y="${y * px}" width="${px}" height="${px}" fill="${pal[c]}"/>`
+  }))
+  return `<g transform="translate(${-w / 2},${-h / 2})" shape-rendering="crispEdges">${r}</g>`
+}
+
 // ── 5. BOSS STAGES 카드 (프로젝트마다 한 장, README에서 링크로 감쌈) ──
 const BOSSES = [
   {
-    no: 1, color: '#FF0000', name: 'DUM-E', kr: '프로젝트 더미',
+    no: 1, icon: 'arm', color: '#FF0000', name: 'DUM-E', kr: '프로젝트 더미',
     lines: ['SO-101 로봇팔이 자연어 지시를 이해하고, 물체를 찾아 기억하고,', '직접 집어 옮기는 Physical AI 데스크 어시스턴트'],
     next: ['NEXT LEVEL  Agentic Robotics + NVIDIA GR00T 2 연결로', '스스로 계획·재시도하는 DUM-E 2.0으로 업그레이드 예정'],
     tags: ['VLA', 'Open-Vocab Perception', 'RGB-D World Model', 'Isaac Sim/Lab'],
   },
   {
-    no: 2, color: '#FFB8FF', name: 'What-Next', kr: '왓넥스트',
+    no: 2, icon: 'wn', color: '#FFB8FF', name: 'What-Next', kr: '왓넥스트',
     lines: ['숙련자의 작업 시범을 AI가 단계별 가이드로 바꾸고,', '신입이 휴대폰 카메라로 비추며 따라 배우는 앱 · 무료 모델로 GPU 한 장에서 동작'],
     tags: ['Multimodal', 'Qwen3-VL', 'Whisper', 'Grounding DINO', 'MediaPipe'],
   },
   {
-    no: 3, color: '#00FFFF', name: 'Culture+ What-if', kr: '왓이프유플러스',
+    no: 3, icon: 'uplus', color: '#00FFFF', name: 'Culture+ What-if', kr: '왓이프유플러스',
     lines: ['LG U+ 문화시설 방문 데이터로 공연·전시 기획안을 미리 돌려 보는 시뮬레이터', '방문객 구성에 맞춘 LLM 정렬 가상 관람객 인터뷰'],
     tags: ['LLM', 'Persona', 'TabPFN', 'Spring Boot'],
   },
   {
-    no: 4, color: '#FFB852', name: '도난감지 시스템', kr: 'Anti-Theft',
+    no: 4, icon: 'jetson', color: '#FFB852', name: '도난감지 시스템', kr: 'Anti-Theft',
     lines: ['카메라 한 대와 Jetson 보드만으로 물건을 주인이 가져갔는지 남이 가져갔는지 판단', '인터넷 없이 보드 안에서 처리 · 얼굴 대신 옷차림으로 구분'],
     tags: ['Edge AI', 'Jetson Orin Nano', 'VLM', 'Offline'],
   },
@@ -175,7 +243,7 @@ function bossCard(p) {
   // 왼쪽: 스테이지 번호와 보스 유령
   b += `<text x="70" y="40" text-anchor="middle" ${FONT} font-size="11" fill="#8b949e">STAGE</text>`
   b += `<text x="70" y="70" text-anchor="middle" ${FONT} font-size="26" fill="${Y}">${p.no}</text>`
-  b += `<g transform="translate(70,${H / 2 + 22})"><g>${ghost(p.color, 1.6)}<animateTransform attributeName="transform" type="translate" dur="1.2s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></g></g>`
+  b += `<g transform="translate(70,${H / 2 + 22})"><g>${pixelIcon(p.icon)}<animateTransform attributeName="transform" type="translate" dur="1.2s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></g></g>`
   b += `<path d="M128,22 V${H - 22}" stroke="${BLUE}" stroke-width="2" stroke-dasharray="3 6"/>`
   // 제목
   const X = 150
@@ -209,7 +277,7 @@ const files = {
   'player1.svg': player1(),
   'fruits.svg': fruits(),
   'game-over-v2.svg': ending(),
-  ...Object.fromEntries(BOSSES.map((p) => [`boss-${p.no}.svg`, bossCard(p)])),
+  ...Object.fromEntries(BOSSES.map((p) => [`stage-${p.no}.svg`, bossCard(p)])),
 }
 for (const [n, s] of Object.entries(files)) fs.writeFileSync(path.join(OUT, n), s)
 console.log(Object.keys(files).join(', '))
