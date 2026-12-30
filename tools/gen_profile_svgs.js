@@ -208,7 +208,7 @@ function bossCard(p) {
 const files = {
   'player1.svg': player1(),
   'fruits.svg': fruits(),
-  'game-over.svg': ending(),
+  'game-over-v2.svg': ending(),
   ...Object.fromEntries(BOSSES.map((p) => [`boss-${p.no}.svg`, bossCard(p)])),
 }
 for (const [n, s] of Object.entries(files)) fs.writeFileSync(path.join(OUT, n), s)

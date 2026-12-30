@@ -70,7 +70,7 @@
 </div>
 
 <div align="center">
-  <img src="./assets/game-over.svg" width="100%" alt="GAME OVER? > CONTINUE" />
+  <img src="./assets/game-over-v2.svg" width="100%" alt="GAME OVER? > CONTINUE" />
 </div>
 
 <div align="center">
